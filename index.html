@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Study Personality Analyzer</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(-45deg, #667eea, #764ba2, #ff758c, #42e695);
+            background-size: 400% 400%;
+            animation: gradient 10s ease infinite;
+            color: white;
+        }
+
+        @keyframes gradient {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 80px auto;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        select,
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+        }
+
+        button {
+            background: #ff7eb3;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background: #ff4f8b;
+        }
+
+        .result-card {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            animation: slideUp 0.6s ease;
+        }
+
+        .bar {
+            height: 10px;
+            border-radius: 10px;
+            margin-top: 10px;
+            background: white;
+            overflow: hidden;
+        }
+
+        .fill {
+            height: 100%;
+            width: 80%;
+            background: limegreen;
+            animation: fillBar 1s ease;
+        }
+
+        @keyframes fillBar {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 80%;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .tip {
+            margin-top: 10px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🧠 Study Personality Analyzer</h1>
+
+        <form method="POST">
+            <p>🌙 When do you study best?</p>
+            <select name="q1">
+                <option value="night">Night 🌙</option>
+                <option value="morning">Morning 🌅</option>
+            </select>
+
+            <p>⏳ Do you procrastinate?</p>
+            <select name="q2">
+                <option value="yes">Yes 😅</option>
+                <option value="no">No 💪</option>
+            </select>
+
+            <button type="submit">✨ Analyze Me</button>
+        </form>
+
+        {% if result %}
+        <div class="result-card" style="background: {{ color }}">
+            <h2>{{ result }}</h2>
+
+            <div class="bar">
+                <div class="fill"></div>
+            </div>
+
+            <p class="tip">💡 {{ tip }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>
